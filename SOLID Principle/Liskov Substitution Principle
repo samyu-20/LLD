@@ -1,7 +1,6 @@
 L – Liskov Substitution Principle:
 
-We should be able to replace a parent type with any of its child implementations without breaking the application or A child class should work wherever its parent class is expected, without causing problems.
-
+We should be able to replace a parent type with any of its child implementations without breaking the application or A child class should be replaceable by its parent class without breaking the program.
 Let's continue with our payment application.
 
 We have a Payment interface.
@@ -48,3 +47,17 @@ Both work correctly!
 We can replace UpiPayment with CardPayment without changing the Checkout class.
 
 Remember: A child implementation should behave as expected wherever its parent type is used.
+
+
+
+
+Eg:
+Consider Bird as the parent class.
+Sparrow and Penguin are child classes of Bird.
+Both Sparrow and Penguin can eat.
+But Sparrow can fly, whereas Penguin cannot fly.
+If we define fly() inside the Bird class, Penguin is forced to inherit a behaviour it cannot perform.
+When we replace Bird with Penguin in a program expecting a flying bird, the program may break.
+This violates Liskov Substitution Principle.
+
+Solution: Keep common behaviour in the parent class and separate special behaviours using interfaces.
