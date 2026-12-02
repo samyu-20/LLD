@@ -1,1 +1,35 @@
+S – Single Responsibility Principle:
 
+One class should do only one job.
+
+Imagine we create one class called Order that does everything:
+- Stores order details.
+- Calculates the bill.
+- Saves order details in the database.
+- Prints the bill.
+This is bad design because the class has too many responsibilities.
+
+
+class Order {
+    void placeOrder() {
+        System.out.println("Order placed");
+    }
+}
+
+class Bill {
+    void calculateBill() {
+        System.out.println("Bill calculated");
+    }
+}
+
+class OrderDatabase {
+    void saveOrder() {
+        System.out.println("Order saved");
+    }
+}
+
+class BillPrinter {
+    void printBill() {
+        System.out.println("Bill printed");
+    }
+}
