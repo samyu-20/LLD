@@ -31,3 +31,12 @@ class CashPayment implements Payment {
         System.out.println("Cash on Delivery");
     }
 }
+
+
+Now, if we want to introduce Wallet Payment, we simply add another class.
+
+class WalletPayment implements Payment {
+    public void pay() {
+        System.out.println("Paid using Wallet");
+    }
+}
