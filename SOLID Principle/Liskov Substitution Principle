@@ -1,0 +1,50 @@
+L – Liskov Substitution Principle:
+
+We should be able to replace a parent type with any of its child implementations without breaking the application.
+
+Let's continue with our payment application.
+
+We have a Payment interface.
+
+It has three implementations:
+- UpiPayment
+- CardPayment
+- CashPayment
+
+interface Payment {
+    void pay();
+}
+
+class UpiPayment implements Payment {
+    public void pay() {
+        System.out.println("UPI payment successful");
+    }
+}
+
+class CardPayment implements Payment {
+    public void pay() {
+        System.out.println("Card payment successful");
+    }
+}
+
+
+Now see this:
+class Checkout {
+    void makePayment(Payment payment) {
+        payment.pay();
+    }
+}
+
+
+Usage:
+Checkout c = new Checkout();
+
+c.makePayment(new UpiPayment());
+c.makePayment(new CardPayment());
+
+
+Both work correctly!
+
+We can replace UpiPayment with CardPayment without changing the Checkout class.
+
+Remember: A child implementation should behave as expected wherever its parent type is used.
