@@ -1,0 +1,57 @@
+D – Dependency Inversion Principle:
+
+👉 A class should depend on an interface rather than directly depending on a specific class.
+
+Imagine our Checkout class directly creates a UPI payment object.
+
+class Checkout {
+    UpiPayment payment = new UpiPayment();
+}
+
+Problem:
+
+If we want to change UPI payment to Card payment, we need to modify the Checkout class.
+
+Solution: Make Checkout depend on the Payment interface.
+
+interface Payment {
+    void pay();
+}
+
+class UpiPayment implements Payment {
+    public void pay() {
+        System.out.println("UPI Payment");
+    }
+}
+
+class CardPayment implements Payment {
+    public void pay() {
+        System.out.println("Card Payment");
+    }
+}
+
+class Checkout {
+
+    Payment payment;
+
+    Checkout(Payment payment) {
+        this.payment = payment;
+    }
+
+    void makePayment() {
+        payment.pay();
+    }
+}
+
+Usage:
+
+public class Main {
+    public static void main(String[] args) {
+
+        Checkout c1 = new Checkout(new UpiPayment());
+        c1.makePayment();
+
+        Checkout c2 = new Checkout(new CardPayment());
+        c2.makePayment();
+    }
+}
