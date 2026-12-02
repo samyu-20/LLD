@@ -1,3 +1,35 @@
 LLD (Low-Level Design):
        LLD stands for Low-Level Design. 
        It is the process of designing the internal structure of a software application before writing the actual code.
+
+Let's take a simple example: a Food Ordering Application.
+
+Imagine you want to build an application like Swiggy.
+
+Before coding, you need to decide:
+- What classes do we need?
+- What are the responsibilities of each class?
+- How will customers place orders?
+- How will payments work?
+- How will restaurants receive orders?
+- How will these classes communicate with each other?
+This planning is called LLD.
+
+Why do we need LLD?
+Imagine writing an entire application in one Java class.
+
+Initially, it might work. But when the application grows:
+- Code becomes difficult to understand.
+- Changing one feature may affect other features.
+- Code becomes difficult to test.
+- Reusing code becomes difficult.
+- Multiple developers may struggle to work together.
+LLD helps us avoid these problems.
+
+Main benefits:
+1. Maintainability – Easy to update code.
+2. Reusability – Reuse existing classes.
+3. Scalability – Add new features easily.
+4. Testability – Test individual components.
+5. Flexibility – Change implementations without affecting the entire application.
+
