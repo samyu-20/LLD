@@ -1,1 +1,33 @@
+O – Open/Closed Principle:
 
+We should be able to add new features without changing existing code.
+
+Imagine our food ordering application initially supports only UPI payment.
+
+Later, we want to support:
+- Credit Card
+- Debit Card
+- Cash on Delivery
+
+
+interface Payment {
+    void pay();
+}
+
+class UpiPayment implements Payment {
+    public void pay() {
+        System.out.println("Paid using UPI");
+    }
+}
+
+class CardPayment implements Payment {
+    public void pay() {
+        System.out.println("Paid using Card");
+    }
+}
+
+class CashPayment implements Payment {
+    public void pay() {
+        System.out.println("Cash on Delivery");
+    }
+}
