@@ -1,6 +1,6 @@
 L – Liskov Substitution Principle:
 
-We should be able to replace a parent type with any of its child implementations without breaking the application.
+We should be able to replace a parent type with any of its child implementations without breaking the application or A child class should work wherever its parent class is expected, without causing problems.
 
 Let's continue with our payment application.
 
