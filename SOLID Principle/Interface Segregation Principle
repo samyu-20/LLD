@@ -1,0 +1,51 @@
+I – Interface Segregation Principle:
+
+Don't force a class to implement methods that it doesn't need.
+
+Imagine we have a payment interface:
+interface Payment {
+    void pay();
+    void refund();
+}
+
+
+Now consider Cash on Delivery.
+
+It can make payments, but our application may not support automatic refunds for cash payments.
+
+If CashPayment implements this interface, it is forced to implement refund() unnecessarily.
+
+Solution: Split the interface into smaller interfaces.
+
+interface Payment {
+    void pay();
+}
+
+interface Refundable {
+    void refund();
+}
+
+
+UPI supports both payment and refund:
+class UpiPayment implements Payment, Refundable {
+
+    public void pay() {
+        System.out.println("UPI payment");
+    }
+
+    public void refund() {
+        System.out.println("UPI refund");
+    }
+}
+
+
+Cash payment only supports payment:
+class CashPayment implements Payment {
+
+    public void pay() {
+        System.out.println("Cash payment");
+    }
+}
+
+
+Now CashPayment doesn't need to implement unnecessary methods.
