@@ -1,1 +1,208 @@
+Creational Pattern:
+Deal with object creation.
 
+In simple words: How should we create objects?
+
+Examples:
+- Singleton
+- Factory
+- Builder
+
+---------------------------------------------------
+Singleton Design Pattern:
+
+Meaning: Singleton ensures that only ONE object of a particular class is created throughout the application.
+
+Real-life example:
+Imagine a college application has a single configuration manager.
+
+Multiple parts of the application need to access the same configuration.
+
+Instead of creating multiple configuration objects, we create only one shared object.
+
+class College {
+
+    private static College obj;
+
+    private College() {
+    }
+
+    public static College getInstance() {
+
+        if (obj == null) {
+            obj = new College();
+        }
+
+        return obj;
+    }
+
+    void display() {
+        System.out.println("College Details");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        College c1 = College.getInstance();
+        College c2 = College.getInstance();
+
+        System.out.println(c1 == c2);
+    }
+}
+
+private College() – Prevents other classes from creating objects using new.
+static College obj – Stores the single shared object.
+getInstance() – Creates the object if it doesn't exist; otherwise, returns the existing object.
+--This simple implementation is not thread-safe. In multithreaded applications, use a thread-safe approach such as an enum singleton or initialization-on-demand holder.--
+
+---------------------------------------------------------
+Factory Design Pattern:
+
+Object creation through a factory
+Meaning: Factory Pattern creates objects without exposing the object creation logic to the user.
+
+Real-life example:
+Imagine you are ordering food.
+
+You select:
+- Pizza
+- Burger
+- Sandwich
+
+You don't need to know how the restaurant prepares each item. You just tell the restaurant what you want.
+The restaurant prepares and gives you the appropriate food.
+Similarly, Factory creates the required object based on your choice.
+
+Step 1: Create an interface
+interface Food {
+    void prepare();
+}
+
+
+Step 2: Create different classes
+class Pizza implements Food {
+    public void prepare() {
+        System.out.println("Preparing Pizza");
+    }
+}
+
+class Burger implements Food {
+    public void prepare() {
+        System.out.println("Preparing Burger");
+    }
+}
+
+class Sandwich implements Food {
+    public void prepare() {
+        System.out.println("Preparing Sandwich");
+    }
+}
+
+
+Step 3: Create a Factory class
+class FoodFactory {
+
+    static Food getFood(String type) {
+
+        if (type.equalsIgnoreCase("pizza")) {
+            return new Pizza();
+        }
+
+        else if (type.equalsIgnoreCase("burger")) {
+            return new Burger();
+        }
+
+        else if (type.equalsIgnoreCase("sandwich")) {
+            return new Sandwich();
+        }
+
+        return null;
+    }
+}
+
+
+Step 4: Main class
+public class Main {
+    public static void main(String[] args) {
+
+        Food food = FoodFactory.getFood("pizza");
+
+        food.prepare();
+    }
+}
+
+
+Output:
+Preparing Pizza
+
+------------------------------------------------------------
+Builder Design Pattern:
+
+Create complex objects step by step
+Meaning: Builder Pattern helps us create complex objects step by step, especially when an object has many optional properties.
+
+Real-life example:
+Imagine you are customizing a pizza.
+
+You can select:
+- Size
+- Crust
+- Cheese
+- Toppings
+- Extra sauces
+Not everyone wants the same combination.
+
+Instead of creating separate constructors for every possible combination, we can use Builder Pattern.
+
+class Pizza {
+
+    String size;
+    String crust;
+    String cheese;
+    String topping;
+
+    private Pizza(Builder b) {
+        this.size = b.size;
+        this.crust = b.crust;
+        this.cheese = b.cheese;
+        this.topping = b.topping;
+    }
+
+    static class Builder {
+
+        String size;
+        String crust;
+        String cheese;
+        String topping;
+
+        Builder setSize(String size) {
+            this.size = size;
+            return this;
+        }
+
+        Builder setCrust(String crust) {
+            this.crust = crust;
+            return this;
+        }
+
+        Builder setCheese(String cheese) {
+            this.cheese = cheese;
+            return this;
+        }
+
+        Builder setTopping(String topping) {
+            this.topping = topping;
+            return this;
+        }
+
+        Pizza build() {
+            return new Pizza(this);
+        }
+    }
+
+    void display() {
+        System.out.println(size + " " + crust
+            + " " + cheese + " " + topping);
+    }
+}
